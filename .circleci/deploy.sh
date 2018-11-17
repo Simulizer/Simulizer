@@ -1,9 +1,10 @@
-#!/usr/bin/bash
+#!/usr/bin/env bash
+set -ex
 VERSION=$(cat VERSION)
-BRANCH=$(git branch | grep \* | cut -d ' ' -f2)
+go get github.com/tcnksm/ghr
 
-if [[ "${BRANCH}" != "master" ]];
-    echo "Skipping release as ${BRANCH} is not master"
+if [[ "${CIRCLE_BRANCH}" != "master" ]]; then
+    echo "Skipping release as ${CIRCLE_BRANCH} is not master"
     exit 0
 fi
 
