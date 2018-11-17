@@ -8,45 +8,17 @@ jobs:
         shell: /bin/bash --login
         working_directory: ~/Simulizer/Simulizer
         environment:
-          CIRCLE_ARTIFACTS: /tmp/circleci-artifacts
-          CIRCLE_TEST_REPORTS: /tmp/circleci-test-results
           TERM: dumb
     steps:
       - checkout
       - run: rm -f ~/.gitconfig
       - run: ./gradlew --info dependencies copyAceFiles compileJava
-      - run: mkdir -p $CIRCLE_ARTIFACTS $CIRCLE_TEST_REPORTS
       - run: sudo apt-get update && sudo apt-get install -y spim
       - run: ./gradlew --info test
-      - run: mv build/test-results $CIRCLE_TEST_REPORTS/
-      - run: mv build/reports $CIRCLE_TEST_REPORTS/
       - store_test_results:
-          path: /tmp/circleci-test-results
+          - path: build/test-results
+          - path: build/reports
+      - run: ./gradlew --info deploy
       - store_artifacts:
-          path: /tmp/circleci-artifacts
-      - store_artifacts:
-          path: /tmp/circleci-test-results
-      - persist_to_workspace:
-          root: ~/Simulizer/Simulizer
-  publish-github-release:
-    requires:
-      - build_and_test
-    filters:
-      branches:
-        only: circleci2.0
-    attach_workspace:
-      at: ~/Simulizer/Simulizer
-    parallelism: 1      
-    docker:
-      - image: cibuilds/github:0.10
-        command: /sbin/init
-        shell: /bin/bash --login
-        working_directory: ~/Simulizer/Simulizer
-        environment:
-          CIRCLE_ARTIFACTS: /tmp/circleci-artifacts
-          CIRCLE_TEST_REPORTS: /tmp/circleci-test-results
-          TERM: dumb
-    shell: /bin/bash --login
-    steps:
-      - run: ls -lah
+          - path: build/distributions
       - run: .circleci/deploy.sh
