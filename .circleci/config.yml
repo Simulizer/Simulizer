@@ -11,7 +11,7 @@ jobs:
       - checkout
       - run: rm -f ~/.gitconfig
       - run: ./gradlew --info dependencies copyAceFiles compileJava
-      - run: sudo apt-get update && sudo apt-get install -y spim
+      - run: sudo apt-get update && sudo apt-get install -y spim golang
       - run: ./gradlew --info test
       - store_test_results:
           path: build/test-results
