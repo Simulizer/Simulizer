@@ -13,6 +13,7 @@ jobs:
           TERM: dumb
     steps:
       - checkout
+      - run: rm -f ~/.gitconfig
       - run: ./gradlew --info dependencies copyAceFiles compileJava
       - run: mkdir -p $CIRCLE_ARTIFACTS $CIRCLE_TEST_REPORTS
       - run: sudo apt-get update && sudo apt-get install -y spim
