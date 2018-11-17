@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
-set -ex
+set -e
 VERSION=$(cat VERSION)
-go get github.com/tcnksm/ghr
 
 if [[ "${CIRCLE_BRANCH}" != "master" ]]; then
     echo "Skipping release as ${CIRCLE_BRANCH} is not master"
